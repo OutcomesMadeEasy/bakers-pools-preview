@@ -45,6 +45,9 @@ section{padding:88px 0}
 .btn .arr{transition:transform .2s}
 .btn:hover .arr{transform:translateX(3px)}
 .btn-sun{background:var(--sun);color:var(--deep);box-shadow:0 8px 24px rgba(255,200,69,.40)}
+.bob{animation:bob 4s ease-in-out 2s infinite}
+.bob:hover{animation:none}
+@keyframes bob{0%,78%,100%{transform:translateY(0)}84%{transform:translateY(-6px)}90%{transform:translateY(0)}95%{transform:translateY(-3px)}}
 .btn-sun:hover{background:var(--sun-dark);box-shadow:0 12px 30px rgba(255,200,69,.55);transform:translateY(-1px)}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px)}
 .btn-ghost:hover{background:rgba(255,255,255,.16)}
@@ -68,7 +71,8 @@ section{padding:88px 0}
 
 /* Hero */
 .hero{position:relative;min-height:760px;display:flex;align-items:center;padding:150px 0 140px;overflow:hidden;color:#fff}
-.hero-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1782203601219-c772fac676dc?auto=format&fit=crop&w=2000&q=70") center 60%/cover}
+.hero-bg{position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1782203601219-c772fac676dc?auto=format&fit=crop&w=2000&q=70") center 60%/cover;animation:heroZoom 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,38,58,.92) 0%,rgba(4,38,58,.70) 45%,rgba(4,38,58,.15) 100%),linear-gradient(0deg,rgba(4,38,58,.55),rgba(4,38,58,0) 40%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero-copy{max-width:660px}
@@ -80,8 +84,11 @@ section{padding:88px 0}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .hero-meta{margin-top:30px;font-size:14px;color:var(--on-dark-muted);display:flex;gap:18px;flex-wrap:wrap}
 .hero-meta span{display:inline-flex;align-items:center;gap:6px}
-.wave{position:absolute;left:0;right:0;bottom:-1px;z-index:3;line-height:0}
-.wave svg{width:100%;height:90px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;z-index:3;height:90px;overflow:hidden;line-height:0}
+.wave svg{position:absolute;left:0;bottom:0;width:200%;height:100%;will-change:transform}
+.wave .back{animation:drift 22s linear infinite reverse}
+.wave .front{animation:drift 14s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* Problem */
 .center{text-align:center}
@@ -183,6 +190,14 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
 /* Motion */
 .fade{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
 .fade.in{opacity:1;transform:none}
+.stagger.fade{opacity:1;transform:none}
+.stagger>*{opacity:0;transform:translateY(22px);transition:opacity .55s ease, transform .55s ease}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in>*:nth-child(2){transition-delay:.12s}
+.stagger.in>*:nth-child(3){transition-delay:.24s}
+.stagger.in>*:nth-child(4){transition-delay:.36s}
+.stagger.in>*:nth-child(5){transition-delay:.48s}
+.stagger.in>*:nth-child(6){transition-delay:.60s}
 .mark path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw .8s .5s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){
@@ -190,6 +205,8 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
   .fade{opacity:1;transform:none;transition:none}
   .mark path{animation:none;stroke-dashoffset:0}
   .tile img,.btn,.btn .arr{transition:none}
+  .hero-bg,.wave svg,.bob{animation:none}
+  .stagger>*{opacity:1;transform:none;transition:none}
 }
 
 /* Responsive */
@@ -251,7 +268,7 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
       <h1>Make your backyard the <span class="mark">best spot<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 70 6, 160 4, 296 14" fill="none" stroke="#FFC845" stroke-width="7" stroke-linecap="round"/></svg></span> in town.</h1>
       <p class="lead">Baker's Pools builds custom pools for families from Clarksville to Nashville. We build it. We install it. You jump in.</p>
       <div class="cta-row">
-        <a class="btn btn-sun" href="#quote">Get a free backyard quote <span class="arr">→</span></a>
+        <a class="btn btn-sun bob" href="#quote">Get a free backyard quote <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="tel:+16155796514">Call or text (615) 579-6514</a>
       </div>
       <div class="hero-meta">
@@ -262,7 +279,8 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
     </div>
   </div>
   <div class="wave" aria-hidden="true">
-    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C240,95 480,5 720,40 C960,75 1200,15 1440,45 L1440,90 L0,90 Z" fill="#fff"/></svg>
+    <svg class="back" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0,38 C180,72 540,4 720,38 C900,72 1260,4 1440,38 C1620,72 1980,4 2160,38 C2340,72 2700,4 2880,38 L2880,90 L0,90 Z" fill="rgba(255,255,255,.45)"/></svg>
+    <svg class="front" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0,48 C180,82 540,14 720,48 C900,82 1260,14 1440,48 C1620,82 1980,14 2160,48 C2340,82 2700,14 2880,48 L2880,90 L0,90 Z" fill="#fff"/></svg>
   </div>
 </section>
 
@@ -273,7 +291,7 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
     <p class="lead">Tennessee summers are long and hot. You want a place close to home where everyone wants to be.</p>
   </div>
   <div class="wrap">
-    <div class="cards4 fade">
+    <div class="cards4 stagger fade">
       <div class="card">
         <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
         <h3>It's 95 degrees out</h3>
@@ -324,7 +342,7 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
     <h2>Pick your kind of summer.</h2>
   </div>
   <div class="wrap">
-    <div class="bento fade">
+    <div class="bento stagger fade">
       <article class="tile t-4">
         <img src="https://images.unsplash.com/photo-1762811054950-b74e0a055c80?auto=format&fit=crop&w=1400&q=70" alt="Long inground pool beside a modern patio at dusk" loading="lazy">
         <div class="in"><span class="tag">Our specialty</span><h3>Custom inground pools</h3><p>Built to fit your yard, your family, and how you want to spend your weekends.</p></div>
@@ -354,7 +372,7 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
       </div>
       <p class="lead" style="max-width:420px">Floaties, lazy Sundays, and the dog who won't get out. This is what you're really buying.</p>
     </div>
-    <div class="gallery fade">
+    <div class="gallery stagger fade">
       <img class="g-tall" src="https://images.unsplash.com/photo-1500390332548-8f61a68da71f?auto=format&fit=crop&w=700&q=70" alt="Boy jumping into a pool" loading="lazy">
       <img class="g-wide" src="https://images.unsplash.com/photo-1597595804196-196909f3d37b?auto=format&fit=crop&w=1000&q=70" alt="Dog swimming in a backyard pool" loading="lazy">
       <img src="https://images.unsplash.com/photo-1779766342185-677b42fd175d?auto=format&fit=crop&w=600&q=70" alt="Pool toys floating in blue water" loading="lazy">
@@ -382,7 +400,7 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
     <p class="lead">Getting a pool should feel exciting, not stressful. Here's the whole plan.</p>
   </div>
   <div class="wrap">
-    <div class="steps fade">
+    <div class="steps stagger fade">
       <div class="step">
         <span class="step-num">Step 01</span>
         <h3>Build</h3>
@@ -479,7 +497,7 @@ footer .fineprint{font-family:var(--font-mono);font-size:12px;color:#7F9AAB;marg
 
 <div class="mbar">
   <a class="btn btn-ghost" href="tel:+16155796514">Call</a>
-  <a class="btn btn-sun" href="#quote">Free quote</a>
+  <a class="btn btn-sun bob" href="#quote">Free quote</a>
 </div>
 
 <script>
